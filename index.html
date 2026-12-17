@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate a pack-rounded stock order from demand, lead time, safety buffer and inventory position.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Restock Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="calculator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="eyebrow">Inventory planning</p>
+      <h1>Restock Calculator</h1>
+      <p>Plan what to buy at your next stock review. See how demand, supplier lead time and stock already on order affect your suggested quantity.</p>
+    </header>
+    <noscript><p class="error">Enable JavaScript to use the calculator. No information is sent or saved.</p></noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Stock and demand</h2>
+        <p id="field-help">Use whole numbers for one item and the same unit of measure throughout. A sample is loaded for you.</p>
+        <form id="restock" aria-describedby="field-help" novalidate>
+          <div class="inputs">
+            <div><label for="daily-demand">Daily demand <span>(units)</span></label><input id="daily-demand" name="dailyDemand" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="lead-days">Supplier lead time <span>(days)</span></label><input id="lead-days" name="leadDays" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="buffer-days">Safety buffer <span>(days of demand)</span></label><input id="buffer-days" name="bufferDays" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="review-days">Days until next stock review</label><input id="review-days" name="reviewDays" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="on-hand">On-hand stock <span>(units)</span></label><input id="on-hand" name="onHand" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="on-order">Inbound confirmed stock <span>(units)</span></label><input id="on-order" name="onOrder" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="committed">Committed stock <span>(units)</span></label><input id="committed" name="committed" inputmode="numeric" maxlength="7" required></div>
+            <div><label for="pack-size">Units per supplier pack</label><input id="pack-size" name="packSize" inputmode="numeric" maxlength="7" required></div>
+          </div>
+          <div class="actions"><button type="submit">Calculate order</button><button id="sample" type="button">Load sample</button></div>
+        </form>
+      </section>
+      <section class="panel outcome" aria-labelledby="outcome-heading">
+        <h2 id="outcome-heading">Order recommendation</h2>
+        <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div id="results" hidden>
+          <div class="hero-result"><span>Suggested order</span><strong id="metric-suggestedOrder"></strong><span>units · <span id="metric-packs"></span> supplier packs</span></div>
+          <dl>
+            <div><dt>Lead-time demand</dt><dd id="metric-leadDemand"></dd></div>
+            <div><dt>Safety stock</dt><dd id="metric-safetyStock"></dd></div>
+            <div><dt>Inventory position</dt><dd id="metric-inventoryPosition"></dd></div>
+            <div><dt>Stock target</dt><dd id="metric-targetStock"></dd></div>
+            <div><dt>Shortfall before rounding</dt><dd id="metric-shortfall"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+    <section class="panel assumptions" aria-labelledby="assumptions-heading">
+      <h2 id="assumptions-heading">What the calculation assumes</h2>
+      <ul>
+        <li>The stock target covers expected demand during supplier lead time and until your next review, plus safety stock. Safety stock is daily demand × buffer days, not a statistical service-level estimate.</li>
+        <li>Inventory position equals on-hand stock plus confirmed inbound stock minus committed stock. Count each commitment once and exclude unconfirmed or late inbound stock.</li>
+        <li>Any shortfall is rounded up to whole packs. A negative inventory position means commitments exceed on-hand and qualifying inbound stock.</li>
+        <li>Use a consistent day basis and check seasonality, supplier minimums, expiry dates and cash constraints before placing an order.</li>
+      </ul>
+      <p class="privacy">Runs in your browser. No account, network requests for your data or saved inputs.</p>
+    </section>
+  </main>
+</body>
+</html>

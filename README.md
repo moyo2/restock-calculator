@@ -1,5 +1,7 @@
 # Restock Calculator
 
+**[Try the live demo](https://moyo2.github.io/restock-calculator/)**
+
 A static, offline-friendly stock planning calculator. Open `index.html` from this folder, or serve the folder with any static web server. Keep the HTML, CSS and two JavaScript files together. No packages, account, build, data upload, analytics, or persistent storage are required.
 
 ## What the results mean
